@@ -1,0 +1,333 @@
+annotations:
+  - border_color: '#00000000'
+    border_style: ''
+    color: '#808080FF'
+    rotation: 0
+    text_bold: false
+    text_content: |-
+      SD-WAN minimal lab (CML 2.10)
+      Org name: cml-sdwan-lab-tool
+
+      VPN0 172.16.0.0/24
+        Manager    eth1   .1   sys 1.1.1.1
+        Validator  ge0/0  .2   sys 1.1.1.2
+        Controller eth1   .3   sys 1.1.1.3
+        Edge1/2    Gi1    DHCP sys 10.0.0.11/.12
+        TRANSPORT  e0/0   .254 (DHCP + GW)
+
+      VPN512: Manager eth0 -> EXT-MGMT
+    text_font: monospace
+    text_italic: false
+    text_size: 11
+    text_unit: pt
+    thickness: 1
+    type: text
+    x1: -720.0
+    y1: -200.0
+    z_index: 0
+nodes:
+  - boot_disk_size: null
+    configuration: ''
+    cpu_limit: null
+    cpus: 8
+    data_volume: 50
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: Manager
+    node_definition: cat-sdwan-manager
+    ram: 16384
+    tags: []
+    x: -280
+    y: -160
+    interfaces:
+      - id: i0
+        label: eth0
+        slot: 0
+        type: physical
+      - id: i1
+        label: eth1
+        slot: 1
+        type: physical
+      - id: i2
+        label: eth2
+        slot: 2
+        type: physical
+      - id: i3
+        label: eth3
+        slot: 3
+        type: physical
+  - boot_disk_size: null
+    configuration: ''
+    cpu_limit: null
+    cpus: 2
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: Validator
+    node_definition: cat-sdwan-validator
+    ram: 2048
+    tags: []
+    x: -440
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        slot: 0
+        type: physical
+      - id: i1
+        label: ge0/0
+        slot: 1
+        type: physical
+      - id: i2
+        label: ge0/1
+        slot: 2
+        type: physical
+  - boot_disk_size: null
+    configuration: ''
+    cpu_limit: null
+    cpus: 2
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: Controller
+    node_definition: cat-sdwan-controller
+    ram: 4096
+    tags: []
+    x: 120
+    y: 0
+    interfaces:
+      - id: i0
+        label: eth0
+        slot: 0
+        type: physical
+      - id: i1
+        label: eth1
+        slot: 1
+        type: physical
+  - boot_disk_size: null
+    configuration: ''
+    cpu_limit: null
+    cpus: 2
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: Edge1
+    node_definition: cat-sdwan-edge
+    ram: 5120
+    tags: []
+    x: -400
+    y: 200
+    interfaces:
+      - id: i0
+        label: GigabitEthernet1
+        slot: 0
+        type: physical
+      - id: i1
+        label: GigabitEthernet2
+        slot: 1
+        type: physical
+      - id: i2
+        label: GigabitEthernet3
+        slot: 2
+        type: physical
+  - boot_disk_size: null
+    configuration: ''
+    cpu_limit: null
+    cpus: 2
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: Edge2
+    node_definition: cat-sdwan-edge
+    ram: 5120
+    tags: []
+    x: -160
+    y: 200
+    interfaces:
+      - id: i0
+        label: GigabitEthernet1
+        slot: 0
+        type: physical
+      - id: i1
+        label: GigabitEthernet2
+        slot: 1
+        type: physical
+      - id: i2
+        label: GigabitEthernet3
+        slot: 2
+        type: physical
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          hostname TRANSPORT
+          !
+          ip dhcp excluded-address 172.16.0.1 172.16.0.99
+          !
+          ip dhcp pool VPN0
+           network 172.16.0.0 255.255.255.0
+           default-router 172.16.0.254
+          !
+          interface Ethernet0/0
+           description SW-VPN0
+           ip address 172.16.0.254 255.255.255.0
+           no shutdown
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: TRANSPORT
+    node_definition: iol-xe
+    ram: null
+    tags: []
+    x: 80
+    y: 200
+    interfaces:
+      - id: i0
+        label: Loopback0
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        slot: 0
+        type: physical
+      - id: i2
+        label: Ethernet0/1
+        slot: 1
+        type: physical
+      - id: i3
+        label: Ethernet0/2
+        slot: 2
+        type: physical
+      - id: i4
+        label: Ethernet0/3
+        slot: 3
+        type: physical
+  - boot_disk_size: null
+    configuration: ''
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: SW-VPN0
+    node_definition: unmanaged_switch
+    ram: null
+    tags: []
+    x: -160
+    y: 0
+    interfaces:
+      - id: i0
+        label: port0
+        slot: 0
+        type: physical
+      - id: i1
+        label: port1
+        slot: 1
+        type: physical
+      - id: i2
+        label: port2
+        slot: 2
+        type: physical
+      - id: i3
+        label: port3
+        slot: 3
+        type: physical
+      - id: i4
+        label: port4
+        slot: 4
+        type: physical
+      - id: i5
+        label: port5
+        slot: 5
+        type: physical
+      - id: i6
+        label: port6
+        slot: 6
+        type: physical
+      - id: i7
+        label: port7
+        slot: 7
+        type: physical
+  - boot_disk_size: null
+    configuration: System Bridge
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: EXT-MGMT
+    node_definition: external_connector
+    ram: null
+    tags: []
+    x: -280
+    y: -320
+    interfaces:
+      - id: i0
+        label: port
+        slot: 0
+        type: physical
+links:
+  - id: l0
+    n1: n7
+    n2: n0
+    i1: i0
+    i2: i0
+    conditioning: {}
+    label: EXT-MGMT-port<->Manager-eth0
+  - id: l1
+    n1: n0
+    n2: n6
+    i1: i1
+    i2: i0
+    conditioning: {}
+    label: Manager-eth1<->SW-VPN0-port0
+  - id: l2
+    n1: n1
+    n2: n6
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: Validator-ge0/0<->SW-VPN0-port1
+  - id: l3
+    n1: n2
+    n2: n6
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: Controller-eth1<->SW-VPN0-port2
+  - id: l4
+    n1: n3
+    n2: n6
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: Edge1-GigabitEthernet1<->SW-VPN0-port3
+  - id: l5
+    n1: n4
+    n2: n6
+    i1: i0
+    i2: i4
+    conditioning: {}
+    label: Edge2-GigabitEthernet1<->SW-VPN0-port4
+  - id: l6
+    n1: n5
+    n2: n6
+    i1: i1
+    i2: i5
+    conditioning: {}
+    label: TRANSPORT-Ethernet0/0<->SW-VPN0-port5
+lab:
+  description: Minimal Catalyst SD-WAN lab - Manager, Validator, Controller, 2x C8000V edges, IOL-XE transport.
+  title: sdwan-minimal
+  version: 0.2.1

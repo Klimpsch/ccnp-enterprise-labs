@@ -1,0 +1,522 @@
+annotations:
+- border_color: '#00000000'
+  border_style: ''
+  color: '#808080FF'
+  rotation: 0
+  text_bold: false
+  text_content: |-
+    MPLS L3VPN lab (CML 2.10)
+    Core: OSPF/LDP/MP-BGP to be configured
+    Loopbacks: PE1 10.255.0.1  P1 .2  P2 .3  PE2 .4
+
+    Core /30s          PE-CE /30s
+    PE1-P1 10.0.11.0   PE1-CE-A1 172.16.11.0
+    PE1-P2 10.0.12.0   PE1-CE-B1 172.16.21.0
+    P1-PE2 10.0.21.0   PE2-CE-A2 172.16.12.0
+    P2-PE2 10.0.22.0   PE2-CE-B2 172.16.22.0
+    P1-P2  10.0.30.0
+
+    CUST-A LANs: 192.168.1.0/24, 192.168.2.0/24
+    CUST-B LANs: 192.168.1.0/24, 192.168.2.0/24 (overlap!)
+  text_font: monospace
+  text_italic: false
+  text_size: 10
+  text_unit: pt
+  thickness: 1
+  type: text
+  x1: -640.0
+  y1: -420.0
+  z_index: 0
+nodes:
+- boot_disk_size: null
+  configuration: |-
+    hostname PE1
+    no ip domain lookup
+    !
+    interface Loopback0
+     ip address 10.255.0.1 255.255.255.255
+    !
+    interface GigabitEthernet1
+     description to P1 Gi1
+     ip address 10.0.11.1 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet2
+     description to P2 Gi1
+     ip address 10.0.12.1 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet3
+     description to CE-A1 e0/0 (CUST-A)
+     ip address 172.16.11.1 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet4
+     description to CE-B1 e0/0 (CUST-B)
+     ip address 172.16.21.1 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n0
+  image_definition: null
+  label: PE1
+  node_definition: cat8000v
+  ram: null
+  tags: []
+  x: -300
+  y: 0
+  interfaces:
+  - id: i0
+    label: GigabitEthernet1
+    slot: 0
+    type: physical
+  - id: i1
+    label: GigabitEthernet2
+    slot: 1
+    type: physical
+  - id: i2
+    label: GigabitEthernet3
+    slot: 2
+    type: physical
+  - id: i3
+    label: GigabitEthernet4
+    slot: 3
+    type: physical
+- boot_disk_size: null
+  configuration: |-
+    hostname P1
+    no ip domain lookup
+    !
+    interface Loopback0
+     ip address 10.255.0.2 255.255.255.255
+    !
+    interface GigabitEthernet1
+     description to PE1 Gi1
+     ip address 10.0.11.2 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet2
+     description to PE2 Gi1
+     ip address 10.0.21.1 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet3
+     description to P2 Gi3
+     ip address 10.0.30.1 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n1
+  image_definition: null
+  label: P1
+  node_definition: cat8000v
+  ram: null
+  tags: []
+  x: 0
+  y: -120
+  interfaces:
+  - id: i0
+    label: GigabitEthernet1
+    slot: 0
+    type: physical
+  - id: i1
+    label: GigabitEthernet2
+    slot: 1
+    type: physical
+  - id: i2
+    label: GigabitEthernet3
+    slot: 2
+    type: physical
+- boot_disk_size: null
+  configuration: |-
+    hostname P2
+    no ip domain lookup
+    !
+    interface Loopback0
+     ip address 10.255.0.3 255.255.255.255
+    !
+    interface GigabitEthernet1
+     description to PE1 Gi2
+     ip address 10.0.12.2 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet2
+     description to PE2 Gi2
+     ip address 10.0.22.1 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet3
+     description to P1 Gi3
+     ip address 10.0.30.2 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n2
+  image_definition: null
+  label: P2
+  node_definition: cat8000v
+  ram: null
+  tags: []
+  x: 0
+  y: 120
+  interfaces:
+  - id: i0
+    label: GigabitEthernet1
+    slot: 0
+    type: physical
+  - id: i1
+    label: GigabitEthernet2
+    slot: 1
+    type: physical
+  - id: i2
+    label: GigabitEthernet3
+    slot: 2
+    type: physical
+- boot_disk_size: null
+  configuration: |-
+    hostname PE2
+    no ip domain lookup
+    !
+    interface Loopback0
+     ip address 10.255.0.4 255.255.255.255
+    !
+    interface GigabitEthernet1
+     description to P1 Gi2
+     ip address 10.0.21.2 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet2
+     description to P2 Gi2
+     ip address 10.0.22.2 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet3
+     description to CE-A2 e0/0 (CUST-A)
+     ip address 172.16.12.1 255.255.255.252
+     no shutdown
+    !
+    interface GigabitEthernet4
+     description to CE-B2 e0/0 (CUST-B)
+     ip address 172.16.22.1 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n3
+  image_definition: null
+  label: PE2
+  node_definition: cat8000v
+  ram: null
+  tags: []
+  x: 300
+  y: 0
+  interfaces:
+  - id: i0
+    label: GigabitEthernet1
+    slot: 0
+    type: physical
+  - id: i1
+    label: GigabitEthernet2
+    slot: 1
+    type: physical
+  - id: i2
+    label: GigabitEthernet3
+    slot: 2
+    type: physical
+  - id: i3
+    label: GigabitEthernet4
+    slot: 3
+    type: physical
+- boot_disk_size: null
+  configuration: |-
+    hostname CE-A1
+    no ip domain lookup
+    !
+    interface Loopback1
+     description Customer LAN
+     ip address 192.168.1.1 255.255.255.0
+    !
+    interface Ethernet0/0
+     description to PE1 Gi3
+     ip address 172.16.11.2 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n4
+  image_definition: null
+  label: CE-A1
+  node_definition: iol-xe
+  ram: null
+  tags: []
+  x: -560
+  y: -120
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    slot: 0
+    type: physical
+  - id: i1
+    label: Ethernet0/1
+    slot: 1
+    type: physical
+  - id: i2
+    label: Ethernet0/2
+    slot: 2
+    type: physical
+  - id: i3
+    label: Ethernet0/3
+    slot: 3
+    type: physical
+- boot_disk_size: null
+  configuration: |-
+    hostname CE-B1
+    no ip domain lookup
+    !
+    interface Loopback1
+     description Customer LAN
+     ip address 192.168.1.1 255.255.255.0
+    !
+    interface Ethernet0/0
+     description to PE1 Gi4
+     ip address 172.16.21.2 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n5
+  image_definition: null
+  label: CE-B1
+  node_definition: iol-xe
+  ram: null
+  tags: []
+  x: -560
+  y: 120
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    slot: 0
+    type: physical
+  - id: i1
+    label: Ethernet0/1
+    slot: 1
+    type: physical
+  - id: i2
+    label: Ethernet0/2
+    slot: 2
+    type: physical
+  - id: i3
+    label: Ethernet0/3
+    slot: 3
+    type: physical
+- boot_disk_size: null
+  configuration: |-
+    hostname CE-A2
+    no ip domain lookup
+    !
+    interface Loopback1
+     description Customer LAN
+     ip address 192.168.2.1 255.255.255.0
+    !
+    interface Ethernet0/0
+     description to PE2 Gi3
+     ip address 172.16.12.2 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n6
+  image_definition: null
+  label: CE-A2
+  node_definition: iol-xe
+  ram: null
+  tags: []
+  x: 560
+  y: -120
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    slot: 0
+    type: physical
+  - id: i1
+    label: Ethernet0/1
+    slot: 1
+    type: physical
+  - id: i2
+    label: Ethernet0/2
+    slot: 2
+    type: physical
+  - id: i3
+    label: Ethernet0/3
+    slot: 3
+    type: physical
+- boot_disk_size: null
+  configuration: |-
+    hostname CE-B2
+    no ip domain lookup
+    !
+    interface Loopback1
+     description Customer LAN
+     ip address 192.168.2.1 255.255.255.0
+    !
+    interface Ethernet0/0
+     description to PE2 Gi4
+     ip address 172.16.22.2 255.255.255.252
+     no shutdown
+    !
+    line con 0
+     exec-timeout 0 0
+     logging synchronous
+    !
+    end
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n7
+  image_definition: null
+  label: CE-B2
+  node_definition: iol-xe
+  ram: null
+  tags: []
+  x: 560
+  y: 120
+  interfaces:
+  - id: i0
+    label: Ethernet0/0
+    slot: 0
+    type: physical
+  - id: i1
+    label: Ethernet0/1
+    slot: 1
+    type: physical
+  - id: i2
+    label: Ethernet0/2
+    slot: 2
+    type: physical
+  - id: i3
+    label: Ethernet0/3
+    slot: 3
+    type: physical
+links:
+- id: l0
+  n1: n0
+  n2: n1
+  i1: i0
+  i2: i0
+  conditioning: {}
+  label: PE1-GigabitEthernet1<->P1-GigabitEthernet1
+- id: l1
+  n1: n0
+  n2: n2
+  i1: i1
+  i2: i0
+  conditioning: {}
+  label: PE1-GigabitEthernet2<->P2-GigabitEthernet1
+- id: l2
+  n1: n1
+  n2: n3
+  i1: i1
+  i2: i0
+  conditioning: {}
+  label: P1-GigabitEthernet2<->PE2-GigabitEthernet1
+- id: l3
+  n1: n2
+  n2: n3
+  i1: i1
+  i2: i1
+  conditioning: {}
+  label: P2-GigabitEthernet2<->PE2-GigabitEthernet2
+- id: l4
+  n1: n1
+  n2: n2
+  i1: i2
+  i2: i2
+  conditioning: {}
+  label: P1-GigabitEthernet3<->P2-GigabitEthernet3
+- id: l5
+  n1: n0
+  n2: n4
+  i1: i2
+  i2: i0
+  conditioning: {}
+  label: PE1-GigabitEthernet3<->CE-A1-Ethernet0/0
+- id: l6
+  n1: n0
+  n2: n5
+  i1: i3
+  i2: i0
+  conditioning: {}
+  label: PE1-GigabitEthernet4<->CE-B1-Ethernet0/0
+- id: l7
+  n1: n3
+  n2: n6
+  i1: i2
+  i2: i0
+  conditioning: {}
+  label: PE2-GigabitEthernet3<->CE-A2-Ethernet0/0
+- id: l8
+  n1: n3
+  n2: n7
+  i1: i3
+  i2: i0
+  conditioning: {}
+  label: PE2-GigabitEthernet4<->CE-B2-Ethernet0/0
+lab:
+  description: 'MPLS L3VPN lab: 2 PE + 2 P (Catalyst 8000V), 4 CE (IOL-XE), two customers with overlapping LANs. Interface IPs only - no routing.'
+  notes: |-
+    Pre-configured: hostnames, Loopback0 on PE/P, all point-to-point /30 addresses, CE LAN Loopback1.
+  title: mpls-l3vpn
+  version: 0.2.1
